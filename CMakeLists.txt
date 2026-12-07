@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.4)
-project(GLYPH VERSION 0.0.1-alpha)
+project(GLYPH VERSION 0.0.1)
 
 include(CTest)
 enable_testing()
