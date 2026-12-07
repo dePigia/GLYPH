@@ -47,3 +47,9 @@ coverage/
 *.profraw
 
 vcpkg_installed/
+
+images/*
+!images/.gitkeep
+
+export/*
+!export/.gitkeep

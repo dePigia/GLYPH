@@ -1,18 +1,62 @@
 #include <iostream>
+#include <opencv2/opencv.hpp>
+#include <opencv2/imgproc.hpp>
+#include <fstream>
+#include <math.h>
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+int calculateAvg(cv::Mat image, int row, int col, int scale) {
+    int sum = 0, pixelCount = 0, r = row, c = col;
 
-    constexpr auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    while (r <= row + scale && r < image.rows) {
+        while (c <= col + scale && c < image.cols) {
+            sum += (int) image.at<uchar>(r, c);
+            pixelCount++;
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+            ++c;
+        }
+        ++r;
     }
 
+    return sum / pixelCount;
+}
+
+
+int main(int argc, char** argv) {
+    cv::Mat image = cv::imread("images/image.png");
+    std::string gscale = R"($@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\|()1{}[]?-_+~i!lI;:,\"^`". )";
+
+    if (image.empty()) {
+        std::cout << "Could not open or find the image" << std::endl;
+        return -1;
+    }
+
+    cv::imshow("Image", image);
+
+    cv::Mat grayImage;
+    cv::cvtColor(image, grayImage, cv::COLOR_BGR2GRAY);
+
+    cv::imshow("Gray image", grayImage);
+
+    std::ofstream outputFile;
+    outputFile.open("export/ascii.txt");
+
+    int scale = 4;
+
+    for (int i = 0; i < grayImage.rows; i += scale) {
+        std::string text = "";
+
+        for (int j = 0; j < grayImage.cols; j += scale) {
+            int pixel = calculateAvg(grayImage, i, j, scale);
+
+            text += gscale[ceil((gscale.length() - 1) * pixel / 255)];
+            text += gscale[ceil((gscale.length() - 1) * pixel / 255)];
+        }
+
+        outputFile << text << std::endl;
+    }
+
+    cv::waitKey(0);
+
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
