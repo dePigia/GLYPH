@@ -2,7 +2,7 @@
 #include <opencv2/opencv.hpp>
 #include <opencv2/imgproc.hpp>
 #include <fstream>
-#include <math.h>
+#include <cmath>
 
 
 int calculateAvg(cv::Mat image, int row, int col, int scale) {
